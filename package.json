@@ -8,7 +8,8 @@
     "start": "webpack serve --config ./webpack/webpack.config.js --env env=dev --open",
     "clean": "rimraf dist",
     "lint": "eslint --cache src",
-    "test": "node --test"
+    "test": "node --test",
+    "audit": "npm audit"
   },
   "keywords": [],
   "author": "",
