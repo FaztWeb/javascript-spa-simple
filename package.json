@@ -9,7 +9,9 @@
     "clean": "rimraf dist",
     "lint": "eslint --cache src",
     "test": "node --test",
-    "audit": "npm audit"
+    "audit": "npm audit",
+    "audit:fix": "npm audit fix",
+    "check:updates": "ncu"
   },
   "keywords": [],
   "author": "",
@@ -26,6 +28,7 @@
     "html-loader": "^2.1.2",
     "html-webpack-plugin": "^5.6.8",
     "mini-css-extract-plugin": "^2.0.0",
+    "npm-check-updates": "^23.1.1",
     "rimraf": "^6.1.5",
     "sass": "^1.109.0",
     "sass-loader": "^12.1.0",
