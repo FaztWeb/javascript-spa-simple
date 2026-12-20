@@ -7,6 +7,8 @@ Tools used in this example are:
 
 # Installation
 
+Requires Node.js 22.15.0 or later.
+
 First install dependencies
 ```shell
 npm install
