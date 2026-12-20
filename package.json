@@ -11,7 +11,8 @@
     "test": "node --test",
     "audit": "npm audit",
     "audit:fix": "npm audit fix",
-    "check:updates": "ncu"
+    "check:updates": "ncu",
+    "upgrade:packages": "ncu -u && npm install"
   },
   "keywords": [],
   "author": "",

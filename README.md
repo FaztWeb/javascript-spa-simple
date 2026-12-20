@@ -15,4 +15,7 @@ npm install
 npm start # to execute in development mode
 npm run build # to compile project to production
 npm test # to run tests
+npm run check:updates # list available dependency updates
+npm run upgrade:packages # update package.json and package-lock.json
+npm run audit # check dependencies for known vulnerabilities
 ```
