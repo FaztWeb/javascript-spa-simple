@@ -3,6 +3,7 @@ const createRouter = ({ document, pages }) => async (route) => {
   content.innerHTML = "";
 
   switch (route) {
+    case "":
     case "#/":
       return content.appendChild(pages.home());
     case "#/posts":

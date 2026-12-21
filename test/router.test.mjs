@@ -39,6 +39,18 @@ test("routes the home hash to the home page", async () => {
   ]);
 });
 
+test("routes an empty hash to the home page", async () => {
+  const { calls, router } = setupRouter();
+
+  const result = await router("");
+
+  assert.deepEqual(result, { page: "home" });
+  assert.deepEqual(calls, [
+    ["getElementById", "root"],
+    ["appendChild", { page: "home" }],
+  ]);
+});
+
 test("awaits and appends the posts page", async () => {
   const { calls, router } = setupRouter();
 
