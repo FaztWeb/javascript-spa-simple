@@ -19,3 +19,9 @@ npm run check:updates # list available dependency updates
 npm run upgrade:packages # update package.json and package-lock.json
 npm run audit # check dependencies for known vulnerabilities
 ```
+
+## Security scanning
+
+CodeQL analyzes the JavaScript and TypeScript code on pushes and pull requests to
+`main` or `master`, plus a weekly scheduled scan. Results appear in the
+repository's **Security > Code scanning** view.
