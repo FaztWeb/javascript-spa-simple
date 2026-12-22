@@ -21,9 +21,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "Installing dependencies with Node $(node --version)"
+          npm ci
       - name: Audit dependencies
-        run: npm run audit
+        run: |
+          echo "Running dependency security audit"
+          npm run audit
+      - name: Report audit failure
+        if: failure()
+        run: |
+          echo "::error::Dependency audit failed"
+          echo "Node: $(node --version)"
+          echo "npm: $(npm --version)"
       - name: Upload npm debug logs
         if: failure()
         uses: actions/upload-artifact@v7
@@ -44,9 +54,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "Installing dependencies with Node $(node --version)"
+          npm ci
       - name: Lint
-        run: npm run lint
+        run: |
+          echo "Linting source files"
+          npm run lint
+      - name: Report lint failure
+        if: failure()
+        run: |
+          echo "::error::Lint failed"
+          echo "Node: $(node --version)"
+          echo "npm: $(npm --version)"
       - name: Upload npm debug logs
         if: failure()
         uses: actions/upload-artifact@v7
@@ -67,9 +87,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "Installing dependencies with Node $(node --version)"
+          npm ci
       - name: Test
-        run: npm test
+        run: |
+          echo "Running automated tests"
+          npm test
+      - name: Report test failure
+        if: failure()
+        run: |
+          echo "::error::Tests failed"
+          echo "Node: $(node --version)"
+          echo "npm: $(npm --version)"
       - name: Upload npm debug logs
         if: failure()
         uses: actions/upload-artifact@v7
@@ -90,9 +120,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "Installing dependencies with Node $(node --version)"
+          npm ci
       - name: Check for dependency updates
-        run: npm run check:updates
+        run: |
+          echo "Checking for available dependency updates"
+          npm run check:updates
+      - name: Report update-check failure
+        if: failure()
+        run: |
+          echo "::error::Dependency update check failed"
+          echo "Node: $(node --version)"
+          echo "npm: $(npm --version)"
 
 
   build:
@@ -112,9 +152,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "Installing dependencies with Node $(node --version)"
+          npm ci
       - name: Build
-        run: npm run build
+        run: |
+          echo "Building the application"
+          npm run build
+      - name: Report build failure
+        if: failure()
+        run: |
+          echo "::error::Build failed"
+          echo "Node: $(node --version)"
+          echo "npm: $(npm --version)"
       - name: Upload npm debug logs
         if: failure()
         uses: actions/upload-artifact@v7
