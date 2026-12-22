@@ -2,8 +2,16 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
-  workflow_dispatch:
+    branches:
+      - main
+
+
+env:
+  NODE_VERSION: "24"
+  LOG_RETENTION_DAYS: "1"
 
 jobs:
   audit:
@@ -14,7 +22,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
         run: npm ci
@@ -27,7 +35,7 @@ jobs:
           name: audit-npm-debug-logs
           path: ~/.npm/_logs/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: ${{ env.LOG_RETENTION_DAYS }}
 
   lint:
     runs-on: ubuntu-latest
@@ -37,7 +45,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
         run: npm ci
@@ -50,7 +58,7 @@ jobs:
           name: lint-npm-debug-logs
           path: ~/.npm/_logs/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: ${{ env.LOG_RETENTION_DAYS }}
 
   test:
     runs-on: ubuntu-latest
@@ -60,7 +68,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
         run: npm ci
@@ -73,7 +81,7 @@ jobs:
           name: test-npm-debug-logs
           path: ~/.npm/_logs/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: ${{ env.LOG_RETENTION_DAYS }}
 
   build:
     runs-on: ubuntu-latest
@@ -87,7 +95,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
         run: npm ci
@@ -100,4 +108,4 @@ jobs:
           name: build-npm-debug-logs
           path: ~/.npm/_logs/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: ${{ env.LOG_RETENTION_DAYS }}
