@@ -73,14 +73,7 @@ jobs:
           echo "::error::Lint failed"
           echo "Node: $(node --version)"
           echo "npm: $(npm --version)"
-      - name: Upload npm debug logs
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: lint-npm-debug-logs
-          path: ~/.npm/_logs/
-          if-no-files-found: ignore
-          retention-days: ${{ env.LOG_RETENTION_DAYS }}
+
 
   test:
     name: Run automated tests
