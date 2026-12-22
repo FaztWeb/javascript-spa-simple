@@ -1,22 +1,6 @@
 import { pages } from "../controllers/index";
+import { createRouter } from "./create-router.mjs";
 
-const router = async (route) => {
-  let content = document.getElementById("root");
-  content.innerHTML = "";
-
-  console.log(route);
-
-  switch (route) {
-    case "#/": {
-      return content.appendChild(pages.home());
-    }
-    case "#/posts": {
-      return content.appendChild(await pages.posts());
-    }
-    default: {
-      return content.appendChild(pages.notFound());
-    }
-  }
-};
+const router = createRouter({ document, pages });
 
 export { router };

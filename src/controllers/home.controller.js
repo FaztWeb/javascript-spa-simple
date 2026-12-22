@@ -1,13 +1,4 @@
 import view from "../view/home.html";
+import { createHomePage } from "./create-home-page.mjs";
 
-export default () => {
-  const divElement = document.createElement("div");
-  divElement.innerHTML = view;
-
-  const btnClick = divElement.querySelector("#btnClick");
-  btnClick.addEventListener("click", () => {
-    alert("clicked");
-  });
-
-  return divElement;
-};
+export default () => createHomePage({ document, view, alert });
