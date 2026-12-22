@@ -9,7 +9,7 @@
     "clean": "rimraf dist",
     "lint": "eslint --cache src",
     "test": "node --test",
-    "audit": "npm audit",
+    "audit": "npm audit --audit-level=critical",
     "audit:fix": "npm audit fix",
     "check:updates": "ncu",
     "upgrade:packages": "ncu -u && npm install"

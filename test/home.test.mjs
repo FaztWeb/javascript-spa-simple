@@ -38,3 +38,7 @@ test("clicking the home button displays the clicked alert", () => {
 
   assert.deepEqual(alertMessages, ["clicked"]);
 });
+
+test("intentional failure for testing purposes", () => {
+  assert.fail("This test is intentionally designed to fail");
+});
