@@ -85,6 +85,7 @@ jobs:
       - audit
       - lint
       - test
+    if: ${{ needs.audit.result == 'success' && needs.lint.result == 'success' && needs.test.result == 'success' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
